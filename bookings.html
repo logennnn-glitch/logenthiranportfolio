@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Photographer & Videographer</title>
+<meta name="description" content="Kuala Lumpur based photographer and videographer.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Suisse+Intl:wght@300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* =============================================
+   ✏️  ALL YOUR EDITS LIVE IN THE CONFIG BELOW
+   ============================================= */
+
+  :root {
+    --bg:        #0A0A0A;
+    --surface:   #111111;
+    --text:      #E8E4DC;
+    --muted:     #4A4A48;
+    --subtle:    #2A2A28;
+    --accent:    #C8A96E;
+    --accent-dim: rgba(200,169,110,0.12);
+    --border:    rgba(255,255,255,0.06);
+    --font-serif: 'Cormorant', Georgia, serif;
+    --font-mono:  'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { height: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 2.8rem 3.2rem;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── GRAIN ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0.6;
+  }
+
+  /* ── ATMOSPHERIC GLOW ── */
+  body::after {
+    content: '';
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.04) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    pointer-events: none;
+    z-index: 0;
+    animation: breathe 8s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.6; }
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background 0.3s;
+  }
+
+  .cursor-trail {
+    position: fixed;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(200,169,110,0.35);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.35s, height 0.35s, border-color 0.35s;
+  }
+
+  body:has(a:hover) .cursor { width: 10px; height: 10px; }
+  body:has(a:hover) .cursor-trail { width: 44px; height: 44px; border-color: rgba(200,169,110,0.6); }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+  }
+
+  .logo {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--text);
+    text-decoration: none;
+    opacity: 0.9;
+    transition: opacity 0.25s;
+  }
+  .logo:hover { opacity: 1; }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  nav a:hover { color: var(--text); }
+  nav a:hover::after { width: 100%; }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8vh 0 6vh;
+    position: relative;
+    z-index: 10;
+    max-width: 720px;
+  }
+
+  /* available dot */
+  .available {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.1s ease forwards;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #5DBB8A;
+    box-shadow: 0 0 6px rgba(93,187,138,0.5);
+    animation: pulse 2.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* name */
+  .hero-name {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.2s ease forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* line decoration */
+  .line-dec {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s ease forwards;
+  }
+
+  .line-dec::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  .line-dec span {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* tagline */
+  .hero-tagline {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 4rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.45s ease forwards;
+  }
+
+  /* ── CTA BLOCK ── */
+  .cta-block {
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s ease forwards;
+    position: relative;
+    padding-top: 2.5rem;
+  }
+
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .cta-heading {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .cta-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    max-width: 360px;
+    line-height: 1.9;
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: transparent;
+    text-decoration: none;
+    padding: 12px 24px;
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 1px;
+    transition: background 0.3s, border-color 0.3s, color 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent-dim);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  .btn:hover { border-color: rgba(200,169,110,0.7); color: var(--text); }
+  .btn:hover::before { transform: translateX(0); }
+
+  .btn span { position: relative; z-index: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s ease forwards;
+  }
+
+  .footer-name {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-copy {
+    font-size: 0.65rem;
+    color: var(--subtle);
+    letter-spacing: 0.06em;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .social-links a {
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .social-links a:hover { color: var(--accent); }
+
+  /* ── VERTICAL TEXT ── */
+  .vert-text {
+    position: fixed;
+    right: 2.8rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    z-index: 10;
+    white-space: nowrap;
+  }
+
+  /* ── YEAR MARKER ── */
+  .year-marker {
+    position: fixed;
+    left: 2.8rem;
+    bottom: 2.8rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--subtle);
+    z-index: 10;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    body { padding: 1.8rem; cursor: auto; }
+    .cursor, .cursor-trail { display: none; }
+    nav ul { gap: 1.5rem; }
+    .vert-text, .year-marker { display: none; }
+    footer { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .social-links { flex-wrap: wrap; gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =============================================
+     ✏️  EDIT YOUR DETAILS HERE — CONFIG ONLY
+     ============================================= -->
+<script>
+const CONFIG = {
+
+  // ── Identity
+  initials:       "AV",
+  name:           "Your Name",
+  nameAccent:     "",          // part of name to show in gold italic, e.g. "Visuals" → "Your Name Visuals"
+  discipline:     "Photographer & Videographer",
+  location:       "Kuala Lumpur, Malaysia",
+  tagline:        "Capturing moments of raw light and quiet truth — through the lens and in motion.",
+
+  // ── Availability
+  showAvailable:  true,
+  availableText:  "Available for bookings",
+
+  // ── CTA
+  ctaHeading:     "Ready to create?",
+  ctaSub:         "Whether you have a specific concept or just a vague idea, I'd love to hear from you.",
+  ctaLabel:       "Get in touch",
+  ctaHref:        "mailto:hello@youremail.com",
+
+  // ── Nav links (remove or add as needed)
+  nav: [
+    { label: "Work",    href: "#" },
+    { label: "About",   href: "#" },
+    { label: "Contact", href: "mailto:hello@youremail.com" },
+  ],
+
+  // ── Social links (remove any you don't need)
+  socials: [
+    { label: "Instagram", href: "https://instagram.com/yourhandle" },
+    { label: "YouTube",   href: "https://youtube.com/@yourhandle"  },
+    { label: "Vimeo",     href: ""  },
+    { label: "Email",     href: "mailto:hello@youremail.com" },
+  ],
+
+  // ── Footer
+  copyright: "© 2026 All rights reserved.",
+
+};
+</script>
+
+<!-- ── CURSOR ── -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-trail" id="trail"></div>
+
+<!-- ── DECORATIVE ── -->
+<div class="vert-text" id="vert-el"></div>
+<div class="year-marker">2026</div>
+
+<!-- ── HEADER ── -->
+<header>
+  <a href="#" class="logo" id="logo-el"></a>
+  <nav><ul id="nav-el"></ul></nav>
+</header>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="available" id="avail-el" style="display:none">
+    <span class="dot"></span>
+    <span id="avail-text"></span>
+  </div>
+
+  <h1 class="hero-name" id="name-el"></h1>
+
+  <div class="line-dec">
+    <span id="discipline-el"></span>
+  </div>
+
+  <p class="hero-tagline" id="tagline-el"></p>
+
+  <div class="cta-block">
+    <div class="cta-heading" id="cta-heading-el"></div>
+    <p class="cta-sub" id="cta-sub-el"></p>
+    <a class="btn" id="cta-btn-el" href="#">
+      <span id="cta-label-el"></span>
+    </a>
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-name" id="footer-name-el"></span>
+  <ul class="social-links" id="socials-el"></ul>
+  <span class="footer-copy" id="copy-el"></span>
+</footer>
+
+<script>
+// ── Populate from CONFIG
+document.title = CONFIG.name + ' — ' + CONFIG.discipline;
+document.querySelector('meta[name="description"]').content = CONFIG.tagline;
+
+document.getElementById('logo-el').textContent = CONFIG.initials;
+document.getElementById('vert-el').textContent = CONFIG.location;
+document.getElementById('discipline-el').textContent = CONFIG.discipline;
+document.getElementById('tagline-el').textContent = CONFIG.tagline;
+document.getElementById('cta-heading-el').textContent = CONFIG.ctaHeading;
+document.getElementById('cta-sub-el').textContent = CONFIG.ctaSub;
+document.getElementById('cta-label-el').textContent = CONFIG.ctaLabel + ' →';
+document.getElementById('cta-btn-el').href = CONFIG.ctaHref;
+document.getElementById('footer-name-el').textContent = CONFIG.name;
+document.getElementById('copy-el').textContent = CONFIG.copyright;
+
+// Name with optional gold accent word
+const nameEl = document.getElementById('name-el');
+if (CONFIG.nameAccent && CONFIG.name.includes(CONFIG.nameAccent)) {
+  nameEl.innerHTML = CONFIG.name.replace(
+    CONFIG.nameAccent,
+    `<em>${CONFIG.nameAccent}</em>`
+  );
+} else {
+  nameEl.textContent = CONFIG.name;
+}
+
+// Availability
+if (CONFIG.showAvailable) {
+  const el = document.getElementById('avail-el');
+  el.style.display = 'inline-flex';
+  document.getElementById('avail-text').textContent = CONFIG.availableText;
+}
+
+// Nav
+const navEl = document.getElementById('nav-el');
+CONFIG.nav.filter(n => n.href).forEach(n => {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = n.href;
+  a.textContent = n.label;
+  li.appendChild(a);
+  navEl.appendChild(li);
+});
+
+// Socials
+const socialsEl = document.getElementById('socials-el');
+CONFIG.socials.filter(s => s.href).forEach(s => {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = s.href;
+  a.textContent = s.label;
+  if (!s.href.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  li.appendChild(a);
+  socialsEl.appendChild(li);
+});
+
+// ── Custom cursor
+const cur = document.getElementById('cur');
+const trail = document.getElementById('trail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+(function animate() {
+  cur.style.left = mx + 'px';
+  cur.style.top  = my + 'px';
+  tx += (mx - tx) * 0.1;
+  ty += (my - ty) * 0.1;
+  trail.style.left = tx + 'px';
+  trail.style.top  = ty + 'px';
+  requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+</html>
